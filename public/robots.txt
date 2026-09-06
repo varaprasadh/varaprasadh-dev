@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /secret-content
+Disallow: /profile
 
 Sitemap: https://varaprasadh.dev/sitemap-index.xml
