@@ -38,7 +38,16 @@ const education = [
 
 <BaseLayout title="About — varaprasadh.dev" activeNav="about">
   <header class="rise mb-14" style="--i:0">
-    <div class="flex items-center gap-5">
+    <div class="relative">
+      <img
+        src="/social_img.jpg"
+        alt="Vara standing on a rocky peak above misty blue hills"
+        width="1200"
+        height="675"
+        loading="eager"
+        decoding="async"
+        class="aspect-[16/7] w-full rounded-2xl object-cover object-[48%_55%]"
+      />
       <img
         src="/vara.jpg"
         alt="Portrait of Varaprasadh Alajangi"
@@ -46,12 +55,12 @@ const education = [
         height="512"
         loading="eager"
         decoding="async"
-        class="h-20 w-20 shrink-0 rounded-2xl object-cover ring-1 ring-line sm:h-24 sm:w-24"
+        class="absolute -bottom-9 left-4 h-20 w-20 rounded-2xl object-cover ring-4 ring-bg sm:-bottom-10 sm:left-5 sm:h-24 sm:w-24"
       />
-      <div>
-        <h1 class="text-[22px] font-medium tracking-[-0.01em]">About</h1>
-        <p class="mt-0.5 text-muted">Varaprasadh Alajangi · Vizag, India</p>
-      </div>
+    </div>
+    <div class="mt-14">
+      <h1 class="text-[22px] font-medium tracking-[-0.01em]">About</h1>
+      <p class="mt-0.5 text-muted">Varaprasadh Alajangi · Vizag, India</p>
     </div>
     <div class="mt-8 flex max-w-[34rem] flex-col gap-4 text-[16.5px] leading-[1.7] text-soft">
       <p>
