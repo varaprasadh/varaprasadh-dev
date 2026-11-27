@@ -38,9 +38,14 @@ const {
     <BaseHead title={title} description={description} image={image} ogType={ogType} noindex={noindex} />
   </head>
   <body class="min-h-screen bg-bg text-fg">
-    <div class="mx-auto flex min-h-screen max-w-[640px] flex-col px-6">
-      <Header activeNav={activeNav} />
-      <main class="flex-1 pb-24 pt-14 sm:pt-20">
+    <div class="ambient" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+    </div>
+    <Header activeNav={activeNav} />
+    <div class="relative z-[1] mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-[640px] flex-col px-6">
+      <main class="flex-1 pb-24 pt-12 sm:pt-16">
         <slot />
       </main>
       <Footer />
@@ -48,6 +53,25 @@ const {
     <script>
       import { inject } from "@vercel/analytics";
       inject();
+
+      // ambient glow: expose scroll progress (0 → 1) as --p for the background orbs
+      const root = document.documentElement;
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const max = root.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        root.style.setProperty("--p", p.toFixed(4));
+      };
+      const onScroll = () => {
+        if (still.matches || queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      update();
     </script>
   </body>
 </html>

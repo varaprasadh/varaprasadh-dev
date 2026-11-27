@@ -40,6 +40,102 @@
   color-scheme: dark;
 }
 
+/* ---------- ambient glow ----------
+   Three soft light pools behind the page. Scroll progress (--p, set in
+   BaseLayout) drifts them and blends their colours: sea-teal at the top,
+   dusk-peach and sage further down. Kept faint so text always wins. */
+:root {
+  --p: 0;
+  --glow-1: rgb(96 168 204 / 0.30);
+  --glow-2: rgb(244 172 140 / 0.26);
+  --glow-3: rgb(150 198 168 / 0.24);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glow-1: rgb(56 132 170 / 0.26);
+    --glow-2: rgb(196 108 88 / 0.16);
+    --glow-3: rgb(72 150 120 / 0.16);
+  }
+}
+:root[data-theme="dark"] {
+  --glow-1: rgb(56 132 170 / 0.26);
+  --glow-2: rgb(196 108 88 / 0.16);
+  --glow-3: rgb(72 150 120 / 0.16);
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  will-change: translate;
+  transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.orb-a {
+  left: 50%;
+  top: -42vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--glow-1), var(--glow-2) calc(var(--p) * 100%)),
+    transparent
+  );
+  translate: calc(-95% + var(--p) * 30vw) calc(var(--p) * 18vh);
+}
+.orb-b {
+  left: 50%;
+  top: -36vmax;
+  width: 55vmax;
+  height: 55vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--glow-2), var(--glow-3) calc(var(--p) * 100%)),
+    transparent
+  );
+  translate: calc(-5% - var(--p) * 25vw) calc(var(--p) * 30vh);
+}
+.orb-c {
+  left: 50%;
+  bottom: -55vmax;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--glow-3), var(--glow-1) calc(var(--p) * 100%)),
+    transparent
+  );
+  translate: -50% calc(var(--p) * -22vh);
+  opacity: calc(0.4 + var(--p) * 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orb-a { animation: drift 26s ease-in-out infinite alternate; }
+  .orb-b { animation: drift 32s ease-in-out -8s infinite alternate-reverse; }
+  .orb-c { animation: drift 38s ease-in-out -14s infinite alternate; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(4vmax, 3vmax) scale(1.08); }
+  }
+}
+
+/* sticky top bar: clear at rest, frosted with a hairline once scrolled */
+.site-header {
+  top: 0;
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+.site-header[data-scrolled] {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
 @view-transition {
   navigation: auto;
 }

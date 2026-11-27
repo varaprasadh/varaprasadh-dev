@@ -8,36 +8,44 @@ const navLinks = [
 ];
 ---
 
-<header class="flex h-16 items-center justify-between pt-6 text-sm">
-  <a href="/" class="text-fg transition-opacity hover:opacity-60" aria-label="Home">
-    Vara
-  </a>
+<header id="site-header" class="site-header sticky top-0 z-20 text-sm">
+  <div class="mx-auto flex h-14 max-w-[640px] items-center justify-between px-6">
+    <a href="/" class="text-fg transition-opacity hover:opacity-60" aria-label="Home">
+      Vara
+    </a>
 
-  <nav class="flex items-center gap-5 sm:gap-6" aria-label="Main">
-    {navLinks.map((link) => (
-      <a
-        href={link.href}
-        aria-current={activeNav === link.id ? "page" : undefined}
-        class={`transition-colors hover:text-fg ${activeNav === link.id ? "text-fg" : "text-muted"}`}
+    <nav class="flex items-center gap-5 sm:gap-6" aria-label="Main">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={activeNav === link.id ? "page" : undefined}
+          class={`transition-colors hover:text-fg ${activeNav === link.id ? "text-fg" : "text-muted"}`}
+        >
+          {link.label}
+        </a>
+      ))}
+      <button
+        id="theme-toggle"
+        type="button"
+        class="-mr-1.5 grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg"
+        aria-label="Toggle dark mode"
       >
-        {link.label}
-      </a>
-    ))}
-    <button
-      id="theme-toggle"
-      type="button"
-      class="-mr-1.5 grid h-7 w-7 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-fg"
-      aria-label="Toggle dark mode"
-    >
-      <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" />
-        <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
-      </svg>
-    </button>
-  </nav>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor" />
+        </svg>
+      </button>
+    </nav>
+  </div>
 </header>
 
 <script>
+  // show the bar's hairline + frosted fill only once the page has scrolled
+  const header = document.getElementById("site-header");
+  const markScrolled = () => header?.toggleAttribute("data-scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
+
   const btn = document.getElementById("theme-toggle");
   const root = document.documentElement;
   const media = window.matchMedia("(prefers-color-scheme: dark)");
