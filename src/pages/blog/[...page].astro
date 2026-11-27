@@ -12,45 +12,37 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="Blog — varaprasadh.dev" activeNav="blog">
-  <h1 class="sr-only">Blog</h1>
-  <p class="text-[#4ade80] text-xs mb-8">$ ls ~/blog</p>
+<BaseLayout title="Writing — varaprasadh.dev" activeNav="blog">
+  <header class="rise mb-14" style="--i:0">
+    <h1 class="text-[22px] font-medium tracking-[-0.01em]">Writing</h1>
+    <p class="mt-2 max-w-[32rem] text-muted">
+      Notes on AI tools, engineering, and the occasional
+      <em class="serif text-[1.15em] text-fg">weekend rabbit hole</em>.
+    </p>
+  </header>
 
   {page.data.length === 0 ? (
-    <p class="text-sm text-terminal-muted">no posts yet. check back later.</p>
+    <p class="text-muted">Nothing here yet.</p>
   ) : (
-    <div>
-      {page.data.map(post => (
-        <a
-          href={`/blog/${post.slug}`}
-          class="group block py-4 border-b border-[#1a1a1a] hover:border-[#2a2a2a] transition-colors"
-        >
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <p class="text-sm text-[#e8e8e8] group-hover:text-[#4ade80] transition-colors mb-1">
-                {post.data.title}
-              </p>
-              <p class="text-xs text-terminal-muted leading-relaxed">{post.data.description}</p>
-            </div>
-            <span class="text-terminal-muted text-xs shrink-0 whitespace-nowrap mt-0.5">
-              {formatDate(post.data.pubDate, "MMM YYYY")}
-            </span>
+    <div class="rows rise" style="--i:1">
+      {page.data.map((post) => (
+        <a class="row" href={`/blog/${post.slug}`}>
+          <div class="row-main">
+            <div class="row-title">{post.data.title}</div>
+            <div class="row-desc">{post.data.description}</div>
           </div>
+          <time class="row-meta" datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate, "MMM YYYY")}
+          </time>
         </a>
       ))}
     </div>
   )}
 
-  <div class="flex justify-between mt-10">
-    {page.url.prev ? (
-      <a href={page.url.prev} class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        ← newer
-      </a>
-    ) : <span />}
-    {page.url.next ? (
-      <a href={page.url.next} class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        older →
-      </a>
-    ) : <span />}
-  </div>
+  {(page.url.prev || page.url.next) && (
+    <nav class="mt-10 flex justify-between text-sm text-muted">
+      {page.url.prev ? <a href={page.url.prev} class="hover:text-fg">← Newer</a> : <span />}
+      {page.url.next ? <a href={page.url.next} class="hover:text-fg">Older →</a> : <span />}
+    </nav>
+  )}
 </BaseLayout>

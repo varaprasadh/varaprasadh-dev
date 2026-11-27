@@ -12,6 +12,8 @@ export type Project = {
   desc: string;
   url: string;
   badge?: string;
+  /** short feature chips, shown on featured cards */
+  tags?: string[];
 };
 
 export const PROFESSIONAL_PROJECTS: Project[] = [
@@ -54,6 +56,7 @@ export const PERSONAL_PROJECTS: Project[] = [
     desc: "Your Chrome new tab, finally at full power. Universal search across tabs, history, and the web. Google Workspace integration, tab manager, dev news feed, launchpad — all in one free extension.",
     url: "https://sparklytab.dev",
     badge: "FEATURED",
+    tags: ["Universal search", "Tab manager", "Google Workspace", "Feed hub", "Launchpad"],
   },
   {
     title: "Packify",

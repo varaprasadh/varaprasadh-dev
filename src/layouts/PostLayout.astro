@@ -6,7 +6,7 @@ import { formatDate } from "../lib/dates";
 export interface Props extends BlogSchema {}
 
 const { title, description, pubDate, updatedDate, heroImage, badge } = Astro.props;
-const displayDate = formatDate(pubDate);
+const displayDate = formatDate(pubDate, "MMMM D, YYYY");
 ---
 
 <BaseLayout
@@ -16,35 +16,26 @@ const displayDate = formatDate(pubDate);
   activeNav="blog"
   ogType="article"
 >
-  <article class="max-w-2xl">
-    <div class="mb-8">
-      <a href="/blog" class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        ← back to blog
-      </a>
-    </div>
-
-    <header class="mb-10">
-      <div class="flex items-center gap-3 mb-4">
-        <time class="text-xs text-terminal-muted" datetime={pubDate.toISOString()}>{displayDate}</time>
-        {badge && (
-          <span class="text-[10px] border border-[#4ade80] text-[#4ade80] px-1.5 py-0.5 uppercase tracking-wider leading-none">
-            {badge}
-          </span>
-        )}
-      </div>
-      <h1 class="text-xl sm:text-2xl font-bold text-[#e8e8e8] leading-snug mb-3">
+  <article>
+    <header class="rise mb-12" style="--i:0">
+      <a href="/blog" class="text-sm text-faint transition-colors hover:text-fg">← Writing</a>
+      <h1 class="serif mt-8 text-[2.4rem] leading-[1.08] tracking-[-0.01em] text-fg sm:text-[2.9rem]">
         {title}
       </h1>
-      <p class="text-sm text-terminal-muted">{description}</p>
-      {updatedDate && (
-        <p class="text-xs text-terminal-muted mt-2">updated: {updatedDate}</p>
-      )}
+      <p class="mt-4 text-[16.5px] leading-relaxed text-muted">{description}</p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-faint">
+        <time datetime={pubDate.toISOString()}>{displayDate}</time>
+        {updatedDate && <span>· Updated {updatedDate}</span>}
+        {badge && <span class="pill !ml-0">{badge}</span>}
+      </div>
     </header>
 
-    <hr class="border-t border-[#1a1a1a] mb-10" />
-
-    <div class="prose prose-terminal max-w-none text-sm leading-relaxed">
+    <div class="rise prose prose-still max-w-none" style="--i:1">
       <slot />
     </div>
+
+    <footer class="mt-16 border-t border-line pt-6 text-sm">
+      <a href="/blog" class="text-muted transition-colors hover:text-fg">← More writing</a>
+    </footer>
   </article>
 </BaseLayout>

@@ -1,74 +1,43 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { PROFESSIONAL_PROJECTS, PERSONAL_PROJECTS } from "../config";
+import { PROFESSIONAL_PROJECTS, PERSONAL_PROJECTS, SOCIAL_LINKS } from "../config";
+
+const groups = [
+  { label: "Client & product work", items: PROFESSIONAL_PROJECTS },
+  { label: "Side projects", items: PERSONAL_PROJECTS },
+];
 ---
 
-<BaseLayout title="Projects — varaprasadh.dev" activeNav="projects">
-  <h1 class="sr-only">Projects</h1>
-  <p class="text-[#4ade80] text-xs mb-8">$ ls ~/projects</p>
+<BaseLayout title="Work — varaprasadh.dev" activeNav="projects">
+  <header class="rise mb-14" style="--i:0">
+    <h1 class="text-[22px] font-medium tracking-[-0.01em]">Work</h1>
+    <p class="mt-2 max-w-[32rem] text-muted">
+      Platforms I’ve helped build for logistics and media teams, and the
+      <em class="serif text-[1.15em] text-fg">things I make for fun</em>.
+    </p>
+  </header>
 
-  <section class="mb-12">
-    <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">professional</h2>
-    {PROFESSIONAL_PROJECTS.map(p => (
-      <a
-        href={p.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group block py-4 border-b border-[#1a1a1a] hover:border-[#2a2a2a] transition-colors"
-      >
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-3 mb-1">
-              <span class="text-sm text-[#e8e8e8] group-hover:text-[#4ade80] transition-colors">{p.title}</span>
-              {p.badge && (
-                <span class="text-[10px] border border-[#4ade80] text-[#4ade80] px-1.5 py-0.5 uppercase tracking-wider leading-none">
-                  {p.badge}
-                </span>
-              )}
+  {groups.map((g, i) => (
+    <section class="rise mb-14" style={`--i:${i + 1}`}>
+      <p class="label">{g.label}</p>
+      <div class="rows">
+        {g.items.map((p) => (
+          <a class="row" href={p.url} target="_blank" rel="noopener noreferrer">
+            <div class="row-main">
+              <div class="row-title">
+                {p.title}
+                {p.badge && <span class="pill">{p.badge === "ONGOING" ? "Now" : p.badge === "FEATURED" ? "Featured" : p.badge}</span>}
+              </div>
+              <div class="row-desc">{p.desc}</div>
             </div>
-            <p class="text-xs text-terminal-muted">{p.desc}</p>
-          </div>
-          <span class="text-terminal-muted group-hover:text-[#4ade80] transition-colors text-sm shrink-0 mt-0.5">→</span>
-        </div>
-      </a>
-    ))}
-  </section>
+            <span class="row-meta"><span class="arrow">↗</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
 
-  <section>
-    <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">personal</h2>
-    {PERSONAL_PROJECTS.map(p => (
-      <a
-        href={p.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group block py-4 border-b border-[#1a1a1a] hover:border-[#2a2a2a] transition-colors"
-      >
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-3 mb-1">
-              <span class="text-sm text-[#e8e8e8] group-hover:text-[#4ade80] transition-colors">{p.title}</span>
-              {p.badge && (
-                <span class="text-[10px] border border-[#4ade80] text-[#4ade80] px-1.5 py-0.5 uppercase tracking-wider leading-none">
-                  {p.badge}
-                </span>
-              )}
-            </div>
-            <p class="text-xs text-terminal-muted">{p.desc}</p>
-          </div>
-          <span class="text-terminal-muted group-hover:text-[#4ade80] transition-colors text-sm shrink-0 mt-0.5">→</span>
-        </div>
-      </a>
-    ))}
-
-    <div class="pt-8">
-      <a
-        href="https://github.com/varaprasadh"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors"
-      >
-        → more on github
-      </a>
-    </div>
-  </section>
+  <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="rise link text-sm text-muted" style="--i:3">
+    More on GitHub
+  </a>
 </BaseLayout>

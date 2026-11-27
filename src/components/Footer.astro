@@ -3,21 +3,24 @@ import { SOCIAL_LINKS } from "../config";
 const today = new Date();
 ---
 
-<footer class="max-w-3xl mx-auto px-6 py-12 border-t border-[#1a1a1a] mt-16">
-  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-    <span class="text-terminal-muted text-xs">
-      &copy; {today.getFullYear()} varaprasadh.dev
-    </span>
-    <div class="flex items-center gap-5">
-      <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="text-terminal-muted hover:text-[#4ade80] text-xs transition-colors">
-        github
-      </a>
-      <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer" class="text-terminal-muted hover:text-[#4ade80] text-xs transition-colors">
-        x/twitter
-      </a>
-      <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="text-terminal-muted hover:text-[#4ade80] text-xs transition-colors">
-        linkedin
-      </a>
-    </div>
+<footer class="flex flex-col gap-3 border-t border-line py-8 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
+  <span>
+    © {today.getFullYear()} Varaprasadh · <span id="vizag-time">Vizag, India</span>
+  </span>
+  <div class="flex items-center gap-5">
+    <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-fg">GitHub</a>
+    <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-fg">X</a>
+    <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-fg">LinkedIn</a>
+    <a href="/rss.xml" class="transition-colors hover:text-fg">RSS</a>
   </div>
 </footer>
+
+<script>
+  const el = document.getElementById("vizag-time");
+  if (el) {
+    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    const tick = () => (el.textContent = `Vizag, ${fmt.format(new Date())} IST`);
+    tick();
+    setInterval(tick, 30_000);
+  }
+</script>

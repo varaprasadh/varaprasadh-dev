@@ -29,6 +29,11 @@ const experience = [
   },
 ];
 
+const education = [
+  { period: "2017 – 2020", title: "B.S. Computer Science Engineering", place: "ANITS, Vizag" },
+  { period: "2014 – 2017", title: "Diploma in Mechanical Engineering", place: "GPT, Srikakulam" },
+];
+
 const skills = [
   "NodeJS", "React", "React Native", "VueJS", "NextJS",
   "Spring Boot", "Python", "PostgreSQL", "MongoDB",
@@ -38,99 +43,86 @@ const skills = [
 ---
 
 <BaseLayout title="About — varaprasadh.dev" activeNav="about">
-  <h1 class="sr-only">About</h1>
-  <p class="text-[#4ade80] text-xs mb-8">$ cat ~/about.md</p>
+  <header class="rise mb-14" style="--i:0">
+    <h1 class="text-[22px] font-medium tracking-[-0.01em]">About</h1>
+    <div class="mt-6 flex max-w-[34rem] flex-col gap-4 text-[16.5px] leading-[1.7] text-soft">
+      <p>
+        I’m Varaprasadh, <em class="serif text-[1.18em] text-fg">Vara</em> for short.
+        I’ve been writing code since college: web apps, mobile apps, browser extensions, and tools I wanted for myself.
+      </p>
+      <p>
+        I like owning the whole arc, from UI sketches to cloud deployment. Today I’m an associate software architect at
+        <a class="link" href="https://www.imaginnovate.com/" target="_blank" rel="noopener noreferrer">Imaginnovate</a>,
+        building <a class="link" href="https://fleetenable.com/" target="_blank" rel="noopener noreferrer">Fleetenable</a>
+        and its AI engine, Able.
+      </p>
+    </div>
+  </header>
 
-  <section class="mb-12">
-    <p class="text-sm text-[#aaaaaa] leading-relaxed max-w-xl">
-      this is varaprasadh — <span class="text-[#e8e8e8]">vara</span> in short.
-      been coding since college. built web apps, mobile apps, browser extensions, and tools.
-      comfortable across the full software lifecycle — from UI/UX design to cloud deployment.
-      currently working as an associate software architect at
-      <a href="https://www.imaginnovate.com/" target="_blank" rel="noopener noreferrer" class="text-[#4ade80] hover:underline">imaginnovate</a>,
-      building <a href="https://fleetenable.com/" target="_blank" rel="noopener noreferrer" class="text-[#4ade80] hover:underline">fleetenable</a> — currently working on Able, its AI engine.
-    </p>
-  </section>
-
-  <section class="mb-12">
-    <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">experience</h2>
-    <div class="space-y-6">
-      {experience.map(e => (
-        <div class="grid grid-cols-[5rem_1fr] gap-4">
-          <span class="text-[10px] text-terminal-muted pt-0.5 whitespace-nowrap">{e.period}</span>
+  <section class="rise mb-14" style="--i:1">
+    <p class="label">Experience</p>
+    <div class="flex flex-col">
+      {experience.map((e) => (
+        <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
+          <span class="text-sm tabular-nums text-faint">{e.period}</span>
           <div>
-            <p class="text-sm text-[#e8e8e8] mb-0.5">{e.title}</p>
-            <p class="text-xs text-[#4ade80] mb-1">{e.company}</p>
-            <p class="text-xs text-terminal-muted leading-relaxed">{e.desc}</p>
+            <p class="text-fg">{e.title} <span class="text-muted">· {e.company}</span></p>
+            <p class="mt-1 text-sm text-muted">{e.desc}</p>
           </div>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="mb-12">
-    <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">skills</h2>
-    <p class="text-xs text-terminal-muted leading-relaxed">
-      {skills.join(' · ')}
-    </p>
+  <section class="rise mb-14" style="--i:2">
+    <p class="label">Education</p>
+    <div class="flex flex-col">
+      {education.map((e) => (
+        <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[7.5rem_1fr] sm:gap-6">
+          <span class="text-sm tabular-nums text-faint">{e.period}</span>
+          <div>
+            <p class="text-fg">{e.title}</p>
+            <p class="mt-1 text-sm text-muted">{e.place}, India</p>
+          </div>
+        </div>
+      ))}
+    </div>
   </section>
 
-  <section class="mb-12">
-    <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">certifications</h2>
-    <div class="space-y-3">
-      <div>
-        <a
-          href="https://www.credly.com/badges/8be11753-a2f8-4483-8c1d-7dc36de93a2e"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-sm text-[#e8e8e8] hover:text-[#4ade80] transition-colors"
-        >
-          Professional Google Cloud Architect →
-        </a>
-      </div>
-      <div>
-        <span class="text-sm text-terminal-muted">
-          Professional Google Cloud Developer <span class="text-[10px] border border-[#333333] text-terminal-muted px-1 py-0.5 uppercase tracking-wider">expired</span>
-        </span>
+  <section class="rise mb-14" style="--i:3">
+    <p class="label">Certifications</p>
+    <div class="flex flex-col">
+      <a
+        class="flex items-baseline justify-between gap-4 border-t border-line py-4"
+        href="https://www.credly.com/badges/8be11753-a2f8-4483-8c1d-7dc36de93a2e"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="link">Professional Google Cloud Architect</span>
+        <span class="text-sm text-faint">↗</span>
+      </a>
+      <div class="flex items-baseline justify-between gap-4 border-t border-line py-4">
+        <span class="text-muted">Professional Google Cloud Developer</span>
+        <span class="pill">Expired</span>
       </div>
     </div>
   </section>
 
-  <section class="mb-12">
-    <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">education</h2>
-    <div class="space-y-6">
-      <div class="grid grid-cols-[5rem_1fr] gap-4">
-        <span class="text-[10px] text-terminal-muted pt-0.5">2017–2020</span>
-        <div>
-          <p class="text-sm text-[#e8e8e8] mb-0.5">B.S. Computer Science Engineering</p>
-          <p class="text-xs text-terminal-muted">ANITS, Vizag, India</p>
-        </div>
-      </div>
-      <div class="grid grid-cols-[5rem_1fr] gap-4">
-        <span class="text-[10px] text-terminal-muted pt-0.5">2014–2017</span>
-        <div>
-          <p class="text-sm text-[#e8e8e8] mb-0.5">Diploma in Mechanical Engineering</p>
-          <p class="text-xs text-terminal-muted">GPT, Srikakulam, India</p>
-        </div>
-      </div>
-    </div>
+  <section class="rise mb-14" style="--i:4">
+    <p class="label">Tools I reach for</p>
+    <ul class="flex flex-wrap gap-1.5 border-t border-line pt-4">
+      {skills.map((s) => (
+        <li class="rounded-full bg-surface px-2.5 py-1 text-[13px] text-soft">{s}</li>
+      ))}
+    </ul>
   </section>
 
-  <section>
-    <h2 class="text-xs text-terminal-muted uppercase tracking-widest mb-6">connect</h2>
-    <div class="flex items-center gap-6">
-      <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer"
-        class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        github →
-      </a>
-      <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer"
-        class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        x/twitter →
-      </a>
-      <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer"
-        class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        linkedin →
-      </a>
+  <section class="rise" style="--i:5">
+    <p class="label">Say hi</p>
+    <div class="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4">
+      <a class="link" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="link" href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer">X / Twitter</a>
+      <a class="link" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </section>
 </BaseLayout>

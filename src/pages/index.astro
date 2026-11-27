@@ -1,132 +1,98 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { SOCIAL_LINKS, PROFESSIONAL_PROJECTS } from "../config";
+import { PROFESSIONAL_PROJECTS, PERSONAL_PROJECTS } from "../config";
 import { formatDate } from "../lib/dates";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const last_posts = posts.slice(0, 3);
-const projects = PROFESSIONAL_PROJECTS.slice(0, 3);
+const latestPosts = posts.slice(0, 4);
+const work = PROFESSIONAL_PROJECTS.slice(0, 4);
+const featured = PERSONAL_PROJECTS.find((p) => p.badge === "FEATURED") ?? PERSONAL_PROJECTS[0];
 ---
 
 <BaseLayout>
-  <section class="mb-16">
-    <p class="text-[#4ade80] text-xs mb-4">$ whoami</p>
-    <h1 class="text-2xl sm:text-3xl font-bold text-[#e8e8e8] mb-2 cursor">
-      varaprasadh alajangi
-    </h1>
-    <p class="text-sm text-[#888888] mb-6">
-      associate software architect · vizag, india
-    </p>
-    <p class="text-sm text-[#aaaaaa] leading-relaxed max-w-xl mb-8">
-      building enterprise systems from design to deployment.
-      currently building <a href="https://fleetenable.com/" target="_blank" rel="noopener noreferrer" class="text-[#4ade80] hover:underline">fleetenable</a> at <a href="https://www.imaginnovate.com/" target="_blank" rel="noopener noreferrer" class="text-[#4ade80] hover:underline">imaginnovate</a>.
-      full-stack engineer with a focus on logistics, supply chain, and scalable platforms.
-    </p>
+  <section class="rise mb-16" style="--i:0">
+    <h1 class="text-[22px] font-medium tracking-[-0.01em]">Varaprasadh Alajangi</h1>
+    <p class="mt-1 text-muted">Associate Software Architect · Vizag, India</p>
 
-    <div class="flex items-center gap-6">
-      <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer"
-        class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        github
-      </a>
-      <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer"
-        class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        x/twitter
-      </a>
-      <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer"
-        class="text-xs text-terminal-muted hover:text-[#4ade80] transition-colors">
-        linkedin
-      </a>
+    <div class="mt-8 flex max-w-[34rem] flex-col gap-4 text-[16.5px] leading-[1.7] text-soft">
+      <p>
+        I design systems that move freight, and lately
+        <em class="serif text-[1.18em] text-fg">teach machines to reason about fleets</em>.
+        Right now I’m building Able, the AI engine inside
+        <a class="link" href="https://fleetenable.com/" target="_blank" rel="noopener noreferrer">Fleetenable</a>,
+        at <a class="link" href="https://www.imaginnovate.com/" target="_blank" rel="noopener noreferrer">Imaginnovate</a>.
+      </p>
+      <p>
+        Before that, load boards, rating engines and supply‑chain visibility for logistics teams.
+        On weekends I make small tools, and occasionally
+        <a class="link" href="/blog/rabbit-r1-android">put Android on things that weren’t asking for it</a>.
+      </p>
     </div>
   </section>
 
-  <section class="mb-16">
-    <div class="flex items-center gap-3 mb-6">
-      <span class="text-[#4ade80] text-xs">~/projects</span>
-      <div class="flex-1 border-t border-[#1a1a1a]"></div>
-      <a href="/projects" class="text-terminal-muted hover:text-[#4ade80] text-xs transition-colors">see all →</a>
-    </div>
-
-    {projects.map(p => (
-      <a
-        href={p.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group block py-4 border-b border-[#1a1a1a] hover:border-[#2a2a2a] transition-colors"
-      >
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-3 mb-1">
-              <span class="text-sm text-[#e8e8e8] group-hover:text-[#4ade80] transition-colors">{p.title}</span>
-              {p.badge && (
-                <span class="text-[10px] border border-[#4ade80] text-[#4ade80] px-1.5 py-0.5 uppercase tracking-wider leading-none">
-                  {p.badge}
-                </span>
-              )}
-            </div>
-            <p class="text-xs text-terminal-muted">{p.desc}</p>
-          </div>
-          <span class="text-terminal-muted group-hover:text-[#4ade80] transition-colors text-sm shrink-0 mt-0.5">→</span>
-        </div>
-      </a>
-    ))}
-  </section>
-
-  <section class="mb-16">
-    <div class="flex items-center gap-3 mb-6">
-      <span class="text-[#4ade80] text-xs">~/personal</span>
-      <div class="flex-1 border-t border-[#1a1a1a]"></div>
-    </div>
+  <section class="rise mb-16" style="--i:1">
+    <p class="label">Side project</p>
     <a
-      href="https://sparklytab.dev"
+      href={featured.url}
       target="_blank"
       rel="noopener noreferrer"
-      class="group block border border-[#1e1e1e] hover:border-[#4ade80] p-5 transition-colors"
+      class="group block rounded-2xl bg-surface p-5 transition-transform duration-300 hover:-translate-y-0.5 sm:p-6"
     >
-      <div class="flex items-start justify-between gap-4 mb-3">
-        <div class="flex items-center gap-3">
-          <span class="text-sm text-[#e8e8e8] group-hover:text-[#4ade80] transition-colors font-bold">Sparkly</span>
-          <span class="text-[10px] border border-[#4ade80] text-[#4ade80] px-1.5 py-0.5 uppercase tracking-wider leading-none">FEATURED</span>
-        </div>
-        <span class="text-terminal-muted group-hover:text-[#4ade80] transition-colors text-sm shrink-0">→</span>
+      <div class="flex items-baseline justify-between gap-4">
+        <span class="text-[17px] font-medium text-fg">{featured.title}</span>
+        <span class="text-sm text-faint transition-colors group-hover:text-fg">
+          {featured.url.replace(/^https?:\/\//, "")} <span class="arrow inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+        </span>
       </div>
-      <p class="text-xs text-[#888888] leading-relaxed mb-4">
-        Your Chrome new tab, finally at full power. Universal search across tabs, history, and the web — plus Google Workspace integration, tab manager, dev news feed, and launchpad.
-      </p>
-      <div class="flex flex-wrap gap-2">
-        {["universal search", "tab manager", "google workspace", "feed hub", "launchpad"].map(f => (
-          <span class="text-[10px] text-terminal-muted border border-[#222222] px-2 py-0.5">{f}</span>
-        ))}
-      </div>
+      <p class="mt-2 max-w-[32rem] text-[15px] text-muted">{featured.desc}</p>
+      {featured.tags && (
+        <ul class="mt-4 flex flex-wrap gap-1.5">
+          {featured.tags.map((t) => (
+            <li class="rounded-full border border-line px-2.5 py-0.5 text-[12.5px] text-muted">{t}</li>
+          ))}
+        </ul>
+      )}
     </a>
   </section>
 
-  <section>
-    <div class="flex items-center gap-3 mb-6">
-      <span class="text-[#4ade80] text-xs">~/blog</span>
-      <div class="flex-1 border-t border-[#1a1a1a]"></div>
-      <a href="/blog" class="text-terminal-muted hover:text-[#4ade80] text-xs transition-colors">see all →</a>
+  <section class="rise mb-16" style="--i:2">
+    <div class="flex items-baseline justify-between">
+      <p class="label">Work</p>
+      <a href="/projects" class="text-[13px] text-faint transition-colors hover:text-fg">All work →</a>
     </div>
-
-    {last_posts.map(post => (
-      <a
-        href={`/blog/${post.slug}`}
-        class="group block py-4 border-b border-[#1a1a1a] hover:border-[#2a2a2a] transition-colors"
-      >
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <p class="text-sm text-[#e8e8e8] group-hover:text-[#4ade80] transition-colors mb-1">
-              {post.data.title}
-            </p>
-            <p class="text-xs text-terminal-muted">{post.data.description}</p>
+    <div class="rows">
+      {work.map((p) => (
+        <a class="row" href={p.url} target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title">
+              {p.title}
+              {p.badge && <span class="pill">{p.badge === "ONGOING" ? "Now" : p.badge}</span>}
+            </div>
+            <div class="row-desc">{p.desc}</div>
           </div>
-          <span class="text-terminal-muted text-xs shrink-0 whitespace-nowrap mt-0.5">
+          <span class="row-meta"><span class="arrow">↗</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="rise" style="--i:3">
+    <div class="flex items-baseline justify-between">
+      <p class="label">Writing</p>
+      <a href="/blog" class="text-[13px] text-faint transition-colors hover:text-fg">All writing →</a>
+    </div>
+    <div class="rows">
+      {latestPosts.map((post) => (
+        <a class="row" href={`/blog/${post.slug}`}>
+          <span class="row-main row-title">{post.data.title}</span>
+          <time class="row-meta" datetime={post.data.pubDate.toISOString()}>
             {formatDate(post.data.pubDate, "MMM YYYY")}
-          </span>
-        </div>
-      </a>
-    ))}
+          </time>
+        </a>
+      ))}
+    </div>
   </section>
 </BaseLayout>
