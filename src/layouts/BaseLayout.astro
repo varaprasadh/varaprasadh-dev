@@ -11,8 +11,6 @@ export interface Props {
   activeNav?: string;
   ogType?: string;
   noindex?: boolean;
-  /** pin a page to one theme (ignores system + toggle) */
-  forceTheme?: "light" | "dark";
 }
 
 const {
@@ -22,17 +20,15 @@ const {
   activeNav,
   ogType,
   noindex = false,
-  forceTheme,
 } = Astro.props;
 ---
 
 <!DOCTYPE html>
-<html lang="en" data-theme={forceTheme} data-force-theme={forceTheme}>
+<html lang="en">
   <head>
     <script is:inline>
       (function () {
         var root = document.documentElement;
-        if (root.dataset.forceTheme) return;
         try {
           var saved = localStorage.getItem("theme");
           if (saved === "light" || saved === "dark") root.dataset.theme = saved;
@@ -43,7 +39,7 @@ const {
   </head>
   <body class="min-h-screen bg-bg text-fg">
     <div class="mx-auto flex min-h-screen max-w-[640px] flex-col px-6">
-      <Header activeNav={activeNav} showToggle={!forceTheme} />
+      <Header activeNav={activeNav} />
       <main class="flex-1 pb-24 pt-14 sm:pt-20">
         <slot />
       </main>
