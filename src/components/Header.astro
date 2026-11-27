@@ -48,10 +48,9 @@ const navLinks = [
 
   const btn = document.getElementById("theme-toggle");
   const root = document.documentElement;
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
 
   function current() {
-    return root.dataset.theme || (media.matches ? "dark" : "light");
+    return root.dataset.theme === "light" ? "light" : "dark";
   }
 
   btn?.addEventListener("click", () => {
@@ -59,9 +58,9 @@ const navLinks = [
     const apply = () => {
       root.dataset.theme = next;
       try {
-        // forget the choice if it matches the system, so the site keeps following it
-        if ((next === "dark") === media.matches) localStorage.removeItem("theme");
-        else localStorage.setItem("theme", next);
+        // dark is the default, so only a light choice needs remembering
+        if (next === "light") localStorage.setItem("theme", "light");
+        else localStorage.removeItem("theme");
       } catch (e) {}
     };
     // @ts-ignore — View Transitions API where available
