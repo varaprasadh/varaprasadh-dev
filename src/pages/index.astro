@@ -1,40 +1,87 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
-import { PROFESSIONAL_PROJECTS, PERSONAL_PROJECTS } from "../config";
+import { PROFESSIONAL_PROJECTS, PERSONAL_PROJECTS, SKILLS, CERTIFICATIONS } from "../config";
 import { formatDate } from "../lib/dates";
 
 const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const latestPosts = posts.slice(0, 4);
-const work = PROFESSIONAL_PROJECTS.slice(0, 4);
-const featured = PERSONAL_PROJECTS.find((p) => p.badge === "FEATURED") ?? PERSONAL_PROJECTS[0];
+const latestPosts = posts.slice(0, 3);
+const featured = PERSONAL_PROJECTS.find((p) => p.featured) ?? PERSONAL_PROJECTS[0];
+const sideProjects = PERSONAL_PROJECTS.filter((p) => p !== featured);
+const activeCert = CERTIFICATIONS.find((c) => !c.expired);
 ---
 
 <BaseLayout>
   <section class="rise mb-16" style="--i:0">
     <h1 class="text-[22px] font-medium tracking-[-0.01em]">Varaprasadh Alajangi</h1>
-    <p class="mt-1 text-muted">Associate Software Architect · Vizag, India</p>
+    <p class="mt-1 text-muted">Associate Software Architect · AI Engineer · Vizag, India</p>
 
     <div class="mt-8 flex max-w-[34rem] flex-col gap-4 text-[16.5px] leading-[1.7] text-soft">
       <p>
-        I design systems that move freight, and lately
-        <em class="serif text-[1.18em] text-fg">teach machines to reason about fleets</em>.
-        Right now I’m building Able, the AI engine inside
+        I build software end to end, from system design to cloud deployment. Lately that means
+        <strong class="font-semibold text-fg">agentic AI systems</strong>: I’m building Able, the AI engine inside
         <a class="link" href="https://fleetenable.com/" target="_blank" rel="noopener noreferrer">Fleetenable</a>,
         at <a class="link" href="https://www.imaginnovate.com/" target="_blank" rel="noopener noreferrer">Imaginnovate</a>.
       </p>
       <p>
-        Before that, load boards, rating engines and supply‑chain visibility for logistics teams.
-        On weekends I make small tools, and occasionally
-        <a class="link" href="/blog/rabbit-r1-android">put Android on things that weren’t asking for it</a>.
+        Six years across logistics platforms, media production tools and developer tools.
+        Google Cloud certified architect, hackathon winner, and someone who can’t stop
+        experimenting with new AI models and software. Also, a cat person.
       </p>
     </div>
   </section>
 
   <section class="rise mb-16" style="--i:1">
-    <p class="label">Side project</p>
+    <p class="label">What I work with</p>
+    <div class="grid border-t border-line sm:grid-cols-2">
+      {SKILLS.map((g, i) => (
+        <div class={`border-b border-line py-4 ${i % 2 === 0 ? "sm:pr-6" : "sm:border-l sm:pl-6"}`}>
+          <p class="text-[13px] font-medium text-fg">{g.label}</p>
+          <p class="mt-1 text-[14px] leading-relaxed text-muted">{g.items.join(" · ")}</p>
+        </div>
+      ))}
+    </div>
+    {activeCert && (
+      <a
+        href={activeCert.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group mt-4 flex items-center justify-between gap-4 rounded-xl bg-surface px-4 py-3 text-[14px]"
+      >
+        <span class="min-w-0">
+          <span class="text-fg">{activeCert.title}</span>
+          <span class="text-muted"> · certified {activeCert.issued}</span>
+        </span>
+        <span class="text-faint transition-colors group-hover:text-fg">↗</span>
+      </a>
+    )}
+  </section>
+
+  <section class="rise mb-16" style="--i:2">
+    <div class="flex items-baseline justify-between">
+      <p class="label">Work</p>
+      <a href="/projects" class="text-[13px] text-faint transition-colors hover:text-fg">All work →</a>
+    </div>
+    <div class="rows">
+      {PROFESSIONAL_PROJECTS.map((p) => (
+        <a class="row" href={p.url} target="_blank" rel="noopener noreferrer">
+          <div class="row-main">
+            <div class="row-title">
+              {p.title}
+              {p.badge && <span class="pill">{p.badge}</span>}
+            </div>
+            <div class="row-desc">{p.desc}</div>
+          </div>
+          <span class="row-meta"><span class="arrow">↗</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="rise mb-16" style="--i:3">
+    <p class="label">Things I made</p>
     <a
       href={featured.url}
       target="_blank"
@@ -44,7 +91,7 @@ const featured = PERSONAL_PROJECTS.find((p) => p.badge === "FEATURED") ?? PERSON
       <div class="flex items-baseline justify-between gap-4">
         <span class="text-[17px] font-medium text-fg">{featured.title}</span>
         <span class="text-sm text-faint transition-colors group-hover:text-fg">
-          {featured.url.replace(/^https?:\/\//, "")} <span class="arrow inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+          {featured.url.replace(/^https?:\/\//, "")} <span class="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
         </span>
       </div>
       <p class="mt-2 max-w-[32rem] text-[15px] text-muted">{featured.desc}</p>
@@ -56,20 +103,13 @@ const featured = PERSONAL_PROJECTS.find((p) => p.badge === "FEATURED") ?? PERSON
         </ul>
       )}
     </a>
-  </section>
-
-  <section class="rise mb-16" style="--i:2">
-    <div class="flex items-baseline justify-between">
-      <p class="label">Work</p>
-      <a href="/projects" class="text-[13px] text-faint transition-colors hover:text-fg">All work →</a>
-    </div>
-    <div class="rows">
-      {work.map((p) => (
+    <div class="rows mt-4">
+      {sideProjects.map((p) => (
         <a class="row" href={p.url} target="_blank" rel="noopener noreferrer">
           <div class="row-main">
             <div class="row-title">
               {p.title}
-              {p.badge && <span class="pill">{p.badge === "ONGOING" ? "Now" : p.badge}</span>}
+              {p.badge && <span class="pill">{p.badge}</span>}
             </div>
             <div class="row-desc">{p.desc}</div>
           </div>
@@ -79,7 +119,7 @@ const featured = PERSONAL_PROJECTS.find((p) => p.badge === "FEATURED") ?? PERSON
     </div>
   </section>
 
-  <section class="rise" style="--i:3">
+  <section class="rise" style="--i:4">
     <div class="flex items-baseline justify-between">
       <p class="label">Writing</p>
       <a href="/blog" class="text-[13px] text-faint transition-colors hover:text-fg">All writing →</a>

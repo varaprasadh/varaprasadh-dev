@@ -13,7 +13,7 @@ const groups = [
     <h1 class="text-[22px] font-medium tracking-[-0.01em]">Work</h1>
     <p class="mt-2 max-w-[32rem] text-muted">
       Platforms I’ve helped build for logistics and media teams, and the
-      <em class="serif text-[1.15em] text-fg">things I make for fun</em>.
+      <strong class="font-semibold text-fg">things I make for fun</strong>.
     </p>
   </header>
 
@@ -26,7 +26,7 @@ const groups = [
             <div class="row-main">
               <div class="row-title">
                 {p.title}
-                {p.badge && <span class="pill">{p.badge === "ONGOING" ? "Now" : p.badge === "FEATURED" ? "Featured" : p.badge}</span>}
+                {p.badge && <span class="pill">{p.badge}</span>}
               </div>
               <div class="row-desc">{p.desc}</div>
             </div>
