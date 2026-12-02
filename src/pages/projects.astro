@@ -21,8 +21,11 @@ const groups = [
     <section class="rise mb-14" style={`--i:${i + 1}`}>
       <p class="label">{g.label}</p>
       <div class="rows">
-        {g.items.map((p) => (
-          <a class="row" href={p.url} target="_blank" rel="noopener noreferrer">
+        {g.items.map((p) => {
+          // rows link out only when the project has a url
+          const Row = p.url ? "a" : "div";
+          return (
+          <Row class="row" {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
             <div class="row-main">
               <div class="row-title">
                 {p.title}
@@ -30,9 +33,10 @@ const groups = [
               </div>
               <div class="row-desc">{p.desc}</div>
             </div>
-            <span class="row-meta"><span class="arrow">↗</span></span>
-          </a>
-        ))}
+            {p.url && <span class="row-meta"><span class="arrow">↗</span></span>}
+          </Row>
+          );
+        })}
       </div>
     </section>
   ))}

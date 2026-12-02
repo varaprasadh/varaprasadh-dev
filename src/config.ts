@@ -10,7 +10,8 @@ export const SOCIAL_LINKS = {
 export type Project = {
   title: string;
   desc: string;
-  url: string;
+  /** omit for internal/private work — the row renders without a link */
+  url?: string;
   /** short label shown as a pill, e.g. "Now", "Featured", "Hackathon winner" */
   badge?: string;
   /** featured side project gets the big card on the homepage */
@@ -25,6 +26,10 @@ export const PROFESSIONAL_PROJECTS: Project[] = [
     desc: "Fleet management platform. Currently building Able — the AI engine powering fleet intelligence and automation.",
     url: "https://fleetenable.com/",
     badge: "Now",
+  },
+  {
+    title: "StackEnable · Digital Warehouse",
+    desc: "3D digital twin for the StackEnable WMS — 2D blueprint editor, interactive rack-and-bin view in Three.js, inventory search, dock-to-bin travel paths, and barcode labels, embedded via a JS SDK.",
   },
   {
     title: "PGT Services",

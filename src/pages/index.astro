@@ -65,8 +65,11 @@ const activeCert = CERTIFICATIONS.find((c) => !c.expired);
       <a href="/projects" class="text-[13px] text-faint transition-colors hover:text-fg">All work →</a>
     </div>
     <div class="rows">
-      {PROFESSIONAL_PROJECTS.map((p) => (
-        <a class="row" href={p.url} target="_blank" rel="noopener noreferrer">
+      {PROFESSIONAL_PROJECTS.map((p) => {
+        // rows link out only when the project has a url
+        const Row = p.url ? "a" : "div";
+        return (
+        <Row class="row" {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
           <div class="row-main">
             <div class="row-title">
               {p.title}
@@ -74,9 +77,10 @@ const activeCert = CERTIFICATIONS.find((c) => !c.expired);
             </div>
             <div class="row-desc">{p.desc}</div>
           </div>
-          <span class="row-meta"><span class="arrow">↗</span></span>
-        </a>
-      ))}
+          {p.url && <span class="row-meta"><span class="arrow">↗</span></span>}
+        </Row>
+        );
+      })}
     </div>
   </section>
 
@@ -91,7 +95,7 @@ const activeCert = CERTIFICATIONS.find((c) => !c.expired);
       <div class="flex items-baseline justify-between gap-4">
         <span class="text-[17px] font-medium text-fg">{featured.title}</span>
         <span class="text-sm text-faint transition-colors group-hover:text-fg">
-          {featured.url.replace(/^https?:\/\//, "")} <span class="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+          {featured.url?.replace(/^https?:\/\//, "")} <span class="inline-block transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
         </span>
       </div>
       <p class="mt-2 max-w-[32rem] text-[15px] text-muted">{featured.desc}</p>
@@ -104,8 +108,11 @@ const activeCert = CERTIFICATIONS.find((c) => !c.expired);
       )}
     </a>
     <div class="rows mt-4">
-      {sideProjects.map((p) => (
-        <a class="row" href={p.url} target="_blank" rel="noopener noreferrer">
+      {sideProjects.map((p) => {
+        // rows link out only when the project has a url
+        const Row = p.url ? "a" : "div";
+        return (
+        <Row class="row" {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}>
           <div class="row-main">
             <div class="row-title">
               {p.title}
@@ -113,9 +120,10 @@ const activeCert = CERTIFICATIONS.find((c) => !c.expired);
             </div>
             <div class="row-desc">{p.desc}</div>
           </div>
-          <span class="row-meta"><span class="arrow">↗</span></span>
-        </a>
-      ))}
+          {p.url && <span class="row-meta"><span class="arrow">↗</span></span>}
+        </Row>
+        );
+      })}
     </div>
   </section>
 
